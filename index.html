@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centro de Superación para la Cultura</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-container">
+                <div class="logo">
+                    <div class="logo-icon">CSC</div>
+                    <div class="logo-text">
+                        <h1>Centro de Superación para la Cultura</h1>
+                        <p class="tagline">Promoviendo el crecimiento cultural y personal</p>
+                    </div>
+                </div>
+                <div class="admin-section">
+                    <input type="password" id="admin-password" placeholder="Contraseña administrador" class="password-input">
+                    <button id="admin-login" class="btn btn-primary">Acceder</button>
+                    <button id="admin-logout" class="btn btn-secondary" style="display: none;">Cerrar Sesión</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Admin Panel -->
+    <section id="admin-panel" class="admin-panel" style="display: none;">
+        <div class="container">
+            <div class="panel-header">
+                <h2><i class="fas fa-cog"></i> Panel de Administración</h2>
+                <p>Gestiona las publicaciones del centro cultural</p>
+            </div>
+
+            <form id="publication-form" class="publication-form">
+                <input type="hidden" id="publication-id">
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="publication-title"><i class="fas fa-heading"></i> Título de la publicación:</label>
+                        <input type="text" id="publication-title" required class="form-input">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="publication-summary"><i class="fas fa-align-left"></i> Resumen:</label>
+                        <textarea id="publication-summary" required class="form-textarea" placeholder="Breve descripción que se mostrará en la vista principal..."></textarea>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="publication-content"><i class="fas fa-file-alt"></i> Contenido completo:</label>
+                        <textarea id="publication-content" required class="form-textarea large" placeholder="Contenido detallado de la publicación..."></textarea>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="publication-image"><i class="fas fa-image"></i> Imagen (opcional):</label>
+                        <input type="file" id="publication-image" accept="image/*" class="file-input">
+                        <div class="image-preview" id="image-preview">
+                            <img id="preview-img" src="" alt="Vista previa">
+                            <button type="button" id="remove-image" class="btn-remove-image">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="submit-publication" class="btn btn-success">
+                        <i class="fas fa-paper-plane"></i> Publicar
+                    </button>
+                    <button type="button" id="cancel-edit" class="btn btn-secondary" style="display: none;">
+                        <i class="fas fa-times"></i> Cancelar Edición
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Publications Grid -->
+            <section id="publications-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-newspaper"></i> Publicaciones Recientes</h2>
+                    <p>Descubre las últimas actividades y noticias de nuestro centro</p>
+                </div>
+
+                <div id="publications-grid" class="publications-grid">
+                    <!-- Las publicaciones se cargarán aquí dinámicamente -->
+                    <div class="empty-state" id="empty-state">
+                        <div class="empty-icon">
+                            <i class="fas fa-inbox"></i>
+                        </div>
+                        <h3>No hay publicaciones aún</h3>
+                        <p>Cuando se agreguen publicaciones, aparecerán aquí.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Full Publication View -->
+            <section id="publication-full" class="publication-full" style="display: none;">
+                <!-- La publicación completa se cargará aquí -->
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <div class="logo-icon">CSC</div>
+                        <h3>Centro de Superación para la Cultura</h3>
+                    </div>
+                    <p>Dedicados a promover el crecimiento cultural y personal desde 2025</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p><i class="fas fa-envelope"></i> info@centrocultura.edu</p>
+                    <p><i class="fas fa-phone"></i> +34 912 345 678</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Madrid, España</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <a href="#publications-section">Publicaciones</a>
+                    <a href="#" id="admin-link">Administración</a>
+                    <a href="#contact">Contacto</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Centro de Superación para la Cultura. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal for Delete Confirmation -->
+    <div id="delete-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-exclamation-triangle"></i> Confirmar Eliminación</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>¿Estás seguro de que deseas eliminar esta publicación? Esta acción no se puede deshacer.</p>
+            </div>
+            <div class="modal-actions">
+                <button id="confirm-delete" class="btn btn-danger">
+                    <i class="fas fa-trash"></i> Eliminar
+                </button>
+                <button id="cancel-delete" class="btn btn-secondary">
+                    <i class="fas fa-times"></i> Cancelar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
